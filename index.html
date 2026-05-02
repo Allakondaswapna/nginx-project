@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BusEase - Book Your Bus Tickets Online</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        /* Header Styles */
+        .header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .logo i {
+            margin-right: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #666;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #667eea;
+        }
+
+        .btn-login {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.3s;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Search Section */
+        .search-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .search-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #333;
+        }
+
+        .search-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .input-group label {
+            font-weight: 600;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        .input-group input, .input-group select {
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .search-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s;
+            align-self: flex-end;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Buses Section */
+        .buses-section {
+            display: none;
+        }
+
+        .buses-section.active {
+            display: block;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .bus-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .bus-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .bus-info {
+            flex: 2;
+        }
+
+        .bus-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .bus-details {
+            display: flex;
+            gap: 2rem;
+            margin-top: 0.5rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .bus-details i {
+            margin-right: 5px;
+            color: #667eea;
+        }
+
+        .bus-route {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 0.5rem 0;
+        }
+
+        .route-point {
+            font-weight: 600;
+        }
+
+        .route-arrow {
+            color: #667eea;
+        }
+
+        .bus-fare {
+            text-align: right;
+        }
+
+        .fare-amount {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .seat-info {
+            color: #666;
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+        }
+
+        .book-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.3s;
+            margin-left: 1rem;
+        }
+
+        .book-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Booking Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h2 {
+            color: #333;
+        }
+
+        .close-modal {
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .seat-select {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .seat {
+            padding: 0.5rem;
+            text-align: center;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .seat:hover {
+            border-color: #667eea;
+        }
+
+        .seat.selected {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .seat.booked {
+            background: #f0f0f0;
+            color: #999;
+            cursor: not-allowed;
+            text-decoration: line-through;
+        }
+
+        .confirm-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 0.75rem;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+
+        /* My Bookings Section */
+        .bookings-section {
+            display: none;
+        }
+
+        .bookings-section.active {
+            display: block;
+        }
+
+        .booking-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .booking-status {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-confirmed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .cancel-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 1rem;
+            font-weight: 600;
+        }
+
+        .cancel-btn:hover {
+            background: #c82333;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            display: none;
+            z-index: 1100;
+            animation: slideIn 0.3s ease;
+        }
+
+        .toast.success {
+            border-left: 4px solid #28a745;
+        }
+
+        .toast.error {
+            border-left: 4px solid #dc3545;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            background: white;
+            border-radius: 15px;
+            color: #999;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .bus-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .bus-fare {
+                text-align: center;
+                margin-top: 1rem;
+            }
+
+            .book-btn {
+                margin-left: 0;
+                margin-top: 1rem;
+            }
+
+            .bus-details {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-bus"></i> BusEase
+            </div>
+            <div class="nav-links">
+                <a href="#" class="active" data-page="search">Search Buses</a>
+                <a href="#" data-page="bookings">My Bookings</a>
+                <button class="btn-login" id="loginBtn">Login / Sign Up</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Search Section -->
+        <div id="searchPage" class="search-section">
+            <h1 class="search-title">Find Your Perfect Journey</h1>
+            <form id="searchForm">
+                <div class="search-form">
+                    <div class="input-group">
+                        <label>From</label>
+                        <input type="text" id="fromCity" placeholder="Departure City" required>
+                    </div>
+                    <div class="input-group">
+                        <label>To</label>
+                        <input type="text" id="toCity" placeholder="Arrival City" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Travel Date</label>
+                        <input type="date" id="travelDate" required>
+                    </div>
+                    <button type="submit" class="search-btn">Search Buses</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Buses Results Section -->
+        <div id="busesSection" class="buses-section">
+            <h2 class="section-title">Available Buses</h2>
+            <div id="busesList"></div>
+        </div>
+
+        <!-- My Bookings Section -->
+        <div id="bookingsSection" class="bookings-section">
+            <h2 class="section-title">My Bookings</h2>
+            <div id="bookingsList"></div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Complete Your Booking</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <form id="bookingForm">
+                <input type="hidden" id="selectedBusId">
+                <div class="form-group">
+                    <label>Passenger Name</label>
+                    <input type="text" id="passengerName" required placeholder="Full name">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="passengerEmail" required placeholder="Email address">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="passengerPhone" required placeholder="Mobile number">
+                </div>
+                <div class="form-group">
+                    <label>Select Seats</label>
+                    <div id="seatSelector" class="seat-select"></div>
+                </div>
+                <div class="form-group">
+                    <label>Total Amount</label>
+                    <div id="totalAmount" style="font-size: 1.2rem; font-weight: 700; color: #667eea;">$0</div>
+                </div>
+                <button type="submit" class="confirm-btn">Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script>
+        // Sample Bus Data
+        const busesData = [
+            {
+                id: 1,
+                name: "City Express",
+                busNumber: "CE-101",
+                from: "New York",
+                to: "Boston",
+                departureTime: "08:00 AM",
+                arrivalTime: "01:00 PM",
+                duration: "5h",
+                fare: 45,
+                totalSeats: 40,
+                bookedSeats: [5, 6, 7],
+                amenities: ["AC", "WiFi", "Water", "Charging Point"]
+            },
+            {
+                id: 2,
+                name: "Metro Luxury",
+                busNumber: "ML-202",
+                from: "New York",
+                to: "Washington DC",
+                departureTime: "09:30 AM",
+                arrivalTime: "03:30 PM",
+                duration: "6h",
+                fare: 55,
+                totalSeats: 50,
+                bookedSeats: [12, 13, 14, 15],
+                amenities: ["AC", "WiFi", "Snacks", "Blanket", "Charging Point"]
+            },
+            {
+                id: 3,
+                name: "Coastline Rider",
+                busNumber: "CR-303",
+                from: "Los Angeles",
+                to: "San Francisco",
+                departureTime: "07:00 AM",
+                arrivalTime: "12:00 PM",
+                duration: "5h",
+                fare: 40,
+                totalSeats: 45,
+                bookedSeats: [8, 9, 10],
+                amenities: ["Water Bottle", "Charging Point"]
+            },
+            {
+                id: 4,
+                name: "Sunshine Express",
+                busNumber: "SE-404",
+                from: "Miami",
+                to: "Orlando",
+                departureTime: "10:00 AM",
+                arrivalTime: "02:30 PM",
+                duration: "4.5h",
+                fare: 35,
+                totalSeats: 35,
+                bookedSeats: [3, 4],
+                amenities: ["AC", "WiFi", "Entertainment"]
+            },
+            {
+                id: 5,
+                name: "Windy City Transit",
+                busNumber: "WCT-505",
+                from: "Chicago",
+                to: "Detroit",
+                departureTime: "02:00 PM",
+                arrivalTime: "06:30 PM",
+                duration: "4.5h",
+                fare: 38,
+                totalSeats: 40,
+                bookedSeats: [20, 21],
+                amenities: ["Charging Point", "Water"]
+            },
+            {
+                id: 6,
+                name: "Desert Rose",
+                busNumber: "DR-606",
+                from: "Phoenix",
+                to: "Las Vegas",
+                departureTime: "11:00 PM",
+                arrivalTime: "04:00 AM",
+                duration: "5h",
+                fare: 50,
+                totalSeats: 42,
+                bookedSeats: [15, 16, 17, 18],
+                amenities: ["AC", "Reclining Seats", "Snacks"]
+            }
+        ];
+
+        // Load bookings from localStorage
+        let bookings = JSON.parse(localStorage.getItem('busBookings')) || [];
+        let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+        let selectedBus = null;
+        let selectedSeats = [];
+
+        // Initialize the page
+        function init() {
+            updateBookingsList();
+            setMinDate();
+            setupEventListeners();
+            checkLoginStatus();
+        }
+
+        function setMinDate() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('travelDate').min = today;
+        }
+
+        function setupEventListeners() {
+            // Navigation
+            document.querySelectorAll('[data-page]').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const page = link.dataset.page;
+                    showPage(page);
+                });
+            });
+
+            // Search form
+            document.getElementById('searchForm').addEventListener('submit', searchBuses);
+
+            // Login button
+            document.getElementById('loginBtn').addEventListener('click', showLoginModal);
+
+            // Modal close
+            document.querySelector('.close-modal').addEventListener('click', () => {
+                document.getElementById('bookingModal').classList.remove('active');
+            });
+
+            // Booking form
+            document.getElementById('bookingForm').addEventListener('submit', confirmBooking);
+        }
+
+        function showPage(page) {
+            const searchPage = document.getElementById('searchPage');
+            const busesSection = document.getElementById('busesSection');
+            const bookingsSection = document.getElementById('bookingsSection');
+
+            // Update active nav
+            document.querySelectorAll('[data-page]').forEach(link => {
+                link.classList.remove('active');
+                if(link.dataset.page === page) {
+                    link.classList.add('active');
+                }
+            });
+
+            if(page === 'search') {
+                searchPage.style.display = 'block';
+                busesSection.classList.remove('active');
+                bookingsSection.classList.remove('active');
+            } else if(page === 'bookings') {
+                searchPage.style.display = 'none';
+                busesSection.classList.remove('active');
+                bookingsSection.classList.add('active');
+                updateBookingsList();
+            }
+        }
+
+        function searchBuses(e) {
+            e.preventDefault();
+            
+            const fromCity = document.getElementById('fromCity').value.toLowerCase();
+            const toCity = document.getElementById('toCity').value.toLowerCase();
+            const travelDate = document.getElementById('travelDate').value;
+
+            if(!fromCity || !toCity || !travelDate) {
+                showToast('Please fill all fields', 'error');
+                return;
+            }
+
+            const availableBuses = busesData.filter(bus => 
+                bus.from.toLowerCase() === fromCity && 
+                bus.to.toLowerCase() === toCity
+            );
+
+            displayBuses(availableBuses);
+            
+            const busesSection = document.getElementById('busesSection');
+            busesSection.classList.add('active');
+            document.getElementById('searchPage').style.display = 'none';
+            document.getElementById('bookingsSection').classList.remove('active');
+        }
+
+        function displayBuses(buses) {
+            const busesList = document.getElementById('busesList');
+            
+            if(buses.length === 0) {
+                busesList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-bus"></i>
+                        <p>No buses found for this route. Try different cities!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            busesList.innerHTML = buses.map(bus => `
+                <div class="bus-card">
+                    <div class="bus-info">
+                        <div class="bus-name">
+                            ${bus.name} (${bus.busNumber})
+                            ${bus.amenities.map(a => `<i class="fas fa-${getAmenityIcon(a)}" title="${a}" style="margin-left: 5px; font-size: 0.8rem;"></i>`).join('')}
+                        </div>
+                        <div class="bus-route">
+                            <span class="route-point">${bus.from}</span>
+                            <i class="fas fa-arrow-right route-arrow"></i>
+                            <span class="route-point">${bus.to}</span>
+                        </div>
+                        <div class="bus-details">
+                            <span><i class="far fa-clock"></i> Depart: ${bus.departureTime}</span>
+                            <span><i class="fas fa-hourglass-half"></i> Duration: ${bus.duration}</span>
+                            <span><i class="far fa-clock"></i> Arrive: ${bus.arrivalTime}</span>
+                        </div>
+                        <div class="seat-info">
+                            <i class="fas fa-chair"></i> ${bus.totalSeats - bus.bookedSeats.length} seats available
+                        </div>
+                    </div>
+                    <div class="bus-fare">
+                        <div class="fare-amount">$${bus.fare}</div>
+                        <div class="seat-info">per seat</div>
+                        <button class="book-btn" onclick="openBookingModal(${bus.id})">Book Now</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getAmenityIcon(amenity) {
+            const icons = {
+                'AC': 'snowflake',
+                'WiFi': 'wifi',
+                'Water': 'tint',
+                'Charging Point': 'battery-full',
+                'Snacks': 'cookie-bite',
+                'Blanket': 'bed',
+                'Entertainment': 'tv',
+                'Reclining Seats': 'couch'
+            };
+            return icons[amenity] || 'check';
+        }
+
+        function openBookingModal(busId) {
+            if(!currentUser) {
+                showToast('Please login first to book tickets', 'error');
+                showLoginModal();
+                return;
+            }
+
+            selectedBus = busesData.find(b => b.id === busId);
+            document.getElementById('selectedBusId').value = busId;
+            document.getElementById('passengerName').value = currentUser.name || '';
+            document.getElementById('passengerEmail').value = currentUser.email || '';
+            
+            generateSeatSelector();
+            document.getElementById('bookingModal').classList.add('active');
+        }
+
+        function generateSeatSelector() {
+            const seatContainer = document.getElementById('seatSelector');
+            const bookedSeats = selectedBus.bookedSeats;
+            
+            // Get booked seats for this bus from bookings
+            const busBookings = bookings.filter(b => b.busId === selectedBus.id && b.status === 'confirmed');
+            const allBookedSeats = [...selectedBus.bookedSeats];
+            busBookings.forEach(booking => {
+                if(booking.seats) {
+                    allBookedSeats.push(...booking.seats);
+                }
+            });
+
+            seatContainer.innerHTML = '';
+            for(let i = 1; i <= selectedBus.totalSeats; i++) {
+                const seat = document.createElement('div');
+                seat.className = 'seat';
+                if(allBookedSeats.includes(i)) {
+                    seat.classList.add('booked');
+                }
+                seat.textContent = i;
+                seat.onclick = () => selectSeat(seat, i);
+                seatContainer.appendChild(seat);
+            }
+        }
+
+        function selectSeat(seatElement, seatNumber) {
+            if(seatElement.classList.contains('booked')) {
+                showToast('Seat already booked!', 'error');
+                return;
+            }
+
+            if(seatElement.classList.contains('selected')) {
+                seatElement.classList.remove('selected');
+                selectedSeats = selectedSeats.filter(s => s !== seatNumber);
+            } else {
+                seatElement.classList.add('selected');
+                selectedSeats.push(seatNumber);
+            }
+            
+            updateTotalAmount();
+        }
+
+        function updateTotalAmount() {
+            const total = selectedSeats.length * selectedBus.fare;
+            document.getElementById('totalAmount').innerHTML = `$${total} (${selectedSeats.length} seat${selectedSeats.length > 1 ? 's' : ''})`;
+        }
+
+        function confirmBooking(e) {
+            e.preventDefault();
+            
+            if(selectedSeats.length === 0) {
+                showToast('Please select at least one seat', 'error');
+                return;
+            }
+
+            const passengerName = document.getElementById('passengerName').value;
+            const passengerEmail = document.getElementById('passengerEmail').value;
+            const passengerPhone = document.getElementById('passengerPhone').value;
+
+            if(!passengerName || !passengerEmail || !passengerPhone) {
+                showToast('Please fill all passenger details', 'error');
+                return;
+            }
+
+            const bookingId = 'BK' + Date.now() + Math.floor(Math.random() * 1000);
+            const totalAmount = selectedSeats.length * selectedBus.fare;
+
+            const newBooking = {
+                id: bookingId,
+                busId: selectedBus.id,
+                busName: selectedBus.name,
+                busNumber: selectedBus.busNumber,
+                from: selectedBus.from,
+                to: selectedBus.to,
+                departureTime: selectedBus.departureTime,
+                arrivalTime: selectedBus.arrivalTime,
+                date: document.getElementById('travelDate').value || new Date().toISOString().split('T')[0],
+                passengerName: passengerName,
+                passengerEmail: passengerEmail,
+                passengerPhone: passengerPhone,
+                seats: selectedSeats,
+                totalAmount: totalAmount,
+                status: 'confirmed',
+                bookingDate: new Date().toISOString()
+            };
+
+            bookings.push(newBooking);
+            localStorage.setItem('busBookings', JSON.stringify(bookings));
+            
+            // Update bus booked seats (for this session)
+            selectedBus.bookedSeats.push(...selectedSeats);
+            
+            showToast('Booking confirmed successfully!', 'success');
+            document.getElementById('bookingModal').classList.remove('active');
+            
+            // Reset selection
+            selectedSeats = [];
+            updateBookingsList();
+        }
+
+        function updateBookingsList() {
+            const bookingsList = document.getElementById('bookingsList');
+            const userBookings = currentUser ? bookings.filter(b => b.passengerEmail === currentUser.email) : [];
+            
+            if(userBookings.length === 0) {
+                bookingsList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-ticket-alt"></i>
+                        <p>No bookings yet. Start your journey with us!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            bookingsList.innerHTML = userBookings.map(booking => `
+                <div class="booking-card">
+                    <div class="booking-status status-${booking.status}">
+                        ${booking.status.toUpperCase()}
+                    </div>
+                    <div class="bus-name">${booking.busName} (${booking.busNumber})</div>
+                    <div class="bus-route">
+                        <span>${booking.from}</span>
+                        <i class="fas fa-arrow-right"></i>
+                        <span>${booking.to}</span>
+                    </div>
+                    <div class="bus-details">
+                        <span><i class="far fa-calendar"></i> ${booking.date}</span>
+                        <span><i class="far fa-clock"></i> Depart: ${booking.departureTime}</span>
+                        <span><i class="fas fa-chair"></i> Seat${booking.seats.length > 1 ? 's' : ''}: ${booking.seats.join(', ')}</span>
+                    </div>
+                    <div class="bus-details">
+                        <span><i class="fas fa-user"></i> ${booking.passengerName}</span>
+                        <span><i class="fas fa-phone"></i> ${booking.passengerPhone}</span>
+                    </div>
+                    <div class="fare-amount" style="font-size: 1.2rem; margin-top: 0.5rem;">
+                        Total: $${booking.totalAmount}
+                    </div>
+                    <div class="booking-id" style="font-size: 0.8rem; color: #999; margin-top: 0.5rem;">
+                        Booking ID: ${booking.id}
+                    </div>
+                    ${booking.status === 'confirmed' ? `
+                        <button class="cancel-btn" onclick="cancelBooking('${booking.id}')">
+                            Cancel Booking
+                        </button>
+                    ` : ''}
+                </div>
+            `).join('');
+        }
+
+        function cancelBooking(bookingId) {
+            if(confirm('Are you sure you want to cancel this booking?')) {
+                const bookingIndex = bookings.findIndex(b => b.id === bookingId);
+                if(bookingIndex !== -1) {
+                    bookings[bookingIndex].status = 'cancelled';
+                    localStorage.setItem('busBookings', JSON.stringify(bookings));
+                    updateBookingsList();
+                    showToast('Booking cancelled successfully', 'success');
+                }
+            }
+        }
+
+        function showLoginModal() {
+            const name = prompt('Enter your name:');
+            const email = prompt('Enter your email:');
+            
+            if(name && email) {
+                currentUser = { name, email };
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                checkLoginStatus();
+                showToast('Login successful!', 'success');
+            }
+        }
+
+        function checkLoginStatus() {
+            const loginBtn = document.getElementById('loginBtn');
+            if(currentUser) {
+                loginBtn.textContent = `Welcome, ${currentUser.name.split(' ')[0]}`;
+            } else {
+                loginBtn.textContent = 'Login / Sign Up';
+            }
+        }
+
+        function showToast(message, type) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast ${type}`;
+            toast.style.display = 'block';
+            
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('bookingModal');
+            if(event.target === modal) {
+                modal.classList.remove('active');
+            }
+        }
+
+        // Initialize the app
+        init();
+
+        // Make functions global for onclick handlers
+        window.openBookingModal = openBookingModal;
+        window.cancelBooking = cancelBooking;
+        window.selectSeat = selectSeat;
+    </script>
+</body>
+</html>
